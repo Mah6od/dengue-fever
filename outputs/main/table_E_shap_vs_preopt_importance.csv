@@ -1,0 +1,6 @@
+Feature,Mean |SHAP value|,Mutual Information,RF Impurity Importance,Permutation Importance (F1 drop)
+WBC,2.3476,0.3257,0.3076,0.2078
+Platelet,1.559,0.3031,0.2855,0.2164
+PDW,0.9277,0.1598,0.1896,0.1521
+Age,0.4247,0.0367,0.1062,0.0862
+Gender,0.0855,0.0133,0.0169,0.0097

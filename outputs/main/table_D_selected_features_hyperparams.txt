@@ -1,0 +1,9 @@
+Selected 5/6 features:
+  - Age
+  - Gender
+  - WBC
+  - Platelet
+  - PDW
+
+Hyperparameters:
+{'n_estimators': 292, 'learning_rate': 0.5, 'max_depth': 2, 'subsample': 1.0, 'min_samples_split': 10, 'min_samples_leaf': 5}

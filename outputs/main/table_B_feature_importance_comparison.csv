@@ -1,0 +1,7 @@
+Feature,Mutual Information,RF Impurity Importance,Permutation Importance (F1 drop)
+Age,0.0367,0.1062,0.0862
+Gender,0.0133,0.0169,0.0097
+Hemoglobin,0.0099,0.0941,0.0592
+WBC,0.3257,0.3076,0.2078
+Platelet,0.3031,0.2855,0.2164
+PDW,0.1598,0.1896,0.1521

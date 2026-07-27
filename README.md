@@ -56,7 +56,20 @@ The raw dataset is class-imbalanced and moderately small. Rather than naively ov
 ### 2.3 Validation of synthetic data quality
 - **Exact-duplicate check**: 0 synthetic rows exactly match any real row, for both classes (0/1,159 positive, 0/1,871 negative) — the generator is not just memorizing/copying real patients.
 - **Two-sample Kolmogorov–Smirnov (KS) test** comparing each feature's real vs. synthetic distribution, per class: all KS statistics are very small (≤ 0.02) with p-values ≥ 0.98, meaning the real and synthetic marginal distributions are statistically indistinguishable.
-- **Mean/std comparison**: real vs. synthetic means and standard deviations match to within rounding error for every feature and class (see `outputs/synthetic_data_summary_stats.csv`).
+
+  | Class | Feature | KS statistic | p-value |
+  |---|---|---|---|
+  | Negative | Age | 0.0006 | 1.0000 |
+  | Negative | Hemoglobin | 0.0137 | 1.0000 |
+  | Negative | WBC | 0.0111 | 1.0000 |
+  | Negative | Platelet | 0.0111 | 1.0000 |
+  | Negative | PDW | 0.0205 | 0.9865 |
+  | Positive | Age | 0.0104 | 1.0000 |
+  | Positive | Hemoglobin | 0.0070 | 1.0000 |
+  | Positive | WBC | 0.0104 | 1.0000 |
+  | Positive | Platelet | 0.0104 | 1.0000 |
+  | Positive | PDW | 0.0128 | 0.9999 |
+
 - **Visual checks**:
 
   Marginal histograms (real vs. synthetic, per class, per feature):
@@ -72,6 +85,21 @@ The raw dataset is class-imbalanced and moderately small. Rather than naively ov
   ![PCA projection of real vs synthetic data](figures/pca_real_vs_synthetic.png)
 
 The final augmented dataset (`data/Dengue_full_augmented.csv`) tags every row with a `Source` (`real`/`synthetic`) and `Split` (`train`/`test`) column so provenance is always traceable; `main.ipynb` drops these two columns before modeling.
+
+- **Mean/std comparison**: real vs. synthetic means and standard deviations match to within rounding error for every feature and class (full table in `outputs/synthetic_data_summary_stats.csv`).
+
+  | Class | Feature | Real Mean | Synthetic Mean | Real Std | Synthetic Std |
+  |---|---|---|---|---|---|
+  | Negative | Age | 42.44 | 42.44 | 19.54 | 19.53 |
+  | Negative | Hemoglobin | 14.26 | 14.25 | 1.59 | 1.59 |
+  | Negative | WBC | 6373.52 | 6373.53 | 1649.20 | 1647.97 |
+  | Negative | Platelet | 194062.13 | 194062.11 | 70343.45 | 70304.38 |
+  | Negative | PDW | 21.27 | 21.27 | 12.48 | 12.47 |
+  | Positive | Age | 41.27 | 41.26 | 15.91 | 15.90 |
+  | Positive | Hemoglobin | 14.20 | 14.20 | 1.61 | 1.61 |
+  | Positive | WBC | 4427.08 | 4427.08 | 1435.79 | 1435.85 |
+  | Positive | Platelet | 131917.23 | 131917.04 | 77870.40 | 77874.57 |
+  | Positive | PDW | 16.64 | 16.64 | 4.36 | 4.36 |
 
 **Final counts**: Original dataset 2,463 rows (68.0% positive) → augmented training set 5,000 rows (50.0% positive), with the 493-row test set remaining entirely real and untouched.
 

@@ -1,0 +1,11 @@
+Class,Feature,KS statistic,p-value
+Negative,Age,0.0006,1.0
+Negative,Hemoglobin,0.0137,1.0
+Negative,WBC,0.0111,1.0
+Negative,Platelet,0.0111,1.0
+Negative,PDW,0.0205,0.9865
+Positive,Age,0.0104,1.0
+Positive,Hemoglobin,0.007,1.0
+Positive,WBC,0.0104,1.0
+Positive,Platelet,0.0104,1.0
+Positive,PDW,0.0128,0.9999
